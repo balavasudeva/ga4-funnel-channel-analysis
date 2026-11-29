@@ -4,6 +4,7 @@ An analysis of Google Analytics 4 e-commerce data in BigQuery. It asks three thi
 
 **Tools:** BigQuery (GoogleSQL) · GA4 BigQuery export schema
 **Data:** [`bigquery-public-data.ga4_obfuscated_sample_ecommerce`](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset). This is the Google Merchandise Store sample: obfuscated GA4 event export data from 1 Nov 2020 to 31 Jan 2021.
+**Dashboard:** [Looker Studio report](https://datastudio.google.com/reporting/0603d888-a46e-41bf-9aa0-41953035d230): daily trend, user funnel and channel conversion
 
 ---
 
@@ -66,6 +67,8 @@ Sources: [`06_purchases_by_medium.sql`](sql/06_purchases_by_medium.sql), [`07_co
 
 ## 3. Seasonality
 December 2020 had **2,434 purchases**, about 43% of all purchases in the Nov–Jan window ([`04_december_purchases.sql`](sql/04_december_purchases.sql)). This is consistent with holiday-season demand.
+
+The daily trend in the dashboard shows purchasers peaking in mid-December. After about 19 December, traffic held steady while purchasers dropped sharply, so conversion fell. This is consistent with holiday shipping cut-offs (a hypothesis to test).
 
 ## 4. Most viewed pages (December 2020)
 Page views by `page_title`, extracted from `event_params` with `UNNEST` ([`05_top_pages_december.sql`](sql/05_top_pages_december.sql)).
@@ -134,4 +137,3 @@ These are based on the findings above. The data is an obfuscated sample, so trea
 ## Next steps
 - Session-level analysis (`ga_session_id` from `event_params`) for a within-session funnel
 - Monthly cohort retention
-- A Looker Studio dashboard for the funnel, channel conversion and monthly trend
