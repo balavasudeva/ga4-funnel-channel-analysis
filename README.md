@@ -67,6 +67,35 @@ Sources: [`06_purchases_by_medium.sql`](sql/06_purchases_by_medium.sql), [`07_co
 ## 3. Seasonality
 December 2020 had **2,434 purchases**, about 43% of all purchases in the Nov–Jan window ([`04_december_purchases.sql`](sql/04_december_purchases.sql)). This is consistent with holiday-season demand.
 
+## 4. Most viewed pages (December 2020)
+Page views by `page_title`, extracted from `event_params` with `UNNEST` ([`05_top_pages_december.sql`](sql/05_top_pages_december.sql)).
+
+| Page | Views |
+|---|---|
+| Home | 81,646 |
+| Shopping Cart | 30,848 |
+| Apparel (category) | 28,579 |
+| Google Online Store | 28,272 |
+| Men's / Unisex Apparel | 19,098 |
+| Sale | 14,579 |
+| Google Dino Game Tee | 11,711 |
+
+- The **Shopping Cart is the 2nd most viewed page**, yet 54.5% of users who begin checkout don't purchase. That suggests heavy cart revisiting without completion.
+- Navigation and category pages dominate the top 10. Only one product page appears (Google Dino Game Tee).
+
+---
+
+## Recommendations
+
+These are based on the findings above. The data is an obfuscated sample, so treat them as hypotheses to test rather than final conclusions.
+
+1. **Fix the product page → cart step first.** It is the largest leak: 79.5% of product viewers never add to cart. Next analysis: add-to-cart rate by product (`view_item` → `add_to_cart` per item) to find the worst-performing product pages. Then test price and shipping visibility, reviews, and the add-to-cart button.
+2. **Reduce checkout abandonment.** 54.5% of users who begin checkout don't purchase, and the Shopping Cart is the 2nd most viewed page. Event-level counts show drop-off at both the shipping and payment steps, so check for unexpected shipping costs and payment friction, and offer guest checkout. Abandoned-checkout emails can recover some of these users.
+3. **Grow referral.** It has the best conversion among named channels (1.85%, about 1.6× organic). Next analysis: which referral sites (`traffic_source.source`) bring buyers, to prioritise partnerships.
+4. **Review paid search (cpc).** It has the lowest conversion rate (0.98%) and only 2.9% of purchases. Check keyword intent and landing-page relevance. A full verdict needs cost data (ROAS/CPA), which this dataset does not include.
+5. **Clean up attribution tracking.** 25% of purchases sit under placeholder mediums and 15.2% of users map to multiple first-touch mediums. In a real implementation, audit UTM tagging and channel definitions before using channel numbers for budget decisions.
+6. **Plan around seasonality.** December produced about 43% of purchases in the period. Launch holiday campaigns and inventory planning early, and compare any December result against the December baseline, not against Nov/Jan.
+
 ---
 
 ## Data quality notes
